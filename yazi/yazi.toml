@@ -55,8 +55,8 @@ reveal = [
 extract = [{ run = 'ya pub extract --list %s', desc = "Extract here", for = "unix" }]
 
 play = [
+  { run = 'iina --no-stdin %s',               orphan = true, for = "macos" },
   { run = 'mpv --force-window %s', orphan = true, for = "unix" },
-  { run = 'vlc %s',                orphan = true, for = "unix" },
   { run = 'open %s',               orphan = true, for = "macos" },
   { run = '''mediainfo %s; echo "Press enter to exit"; read _''', block = true, desc = "Show media info", for = "unix" },
 ]

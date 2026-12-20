@@ -19,29 +19,38 @@
   "debug.console.fontSize": 16,                               // 控制台字体大小
   "update.mode": "none",                                      // 关闭自动更新
   "update.showReleaseNotes": false,                           // 不查看更新信息
-  "workbench.colorTheme": "One Dark Pro",                     // 主题
+  "workbench.colorTheme": "Catppuccin Mocha",                     // 主题
   "debug.onTaskErrors": "abort",                              // debug 出现错误的时候中断 debug
   "workbench.tree.enableStickyScroll": true,                  // 文件树粘性滚动
   "workbench.editor.enablePreview": false,                    // 禁用预览
   "editor.renderWhitespace": "all",                           // 显示空白字符 
   "vsicons.dontShowNewVersionMessage": true,                  // 不顯示新版本信息
+  // 解決 AI 提示和編輯器提示衝突, 倒是編輯器提示失效
+  "editor.quickSuggestions": {
+    "other": "on",
+    "comments": "off",
+    "strings": "on"
+  },
+  "editor.suggestOnTriggerCharacters": true,
+  "editor.inlineSuggest.enabled": true,
+  "editor.inlineSuggest.suppressSuggestions": false,
 
   // UI
-  "workbench.startupEditor": "none",           // 启动页面
-  "vsicons.presets.hideExplorerArrows": false, // 隱藏左側文件管理頁面文件夾前面的箭頭符號
-  "workbench.iconTheme": "vscode-icons",       // 主题
-  "workbench.activityBar.location": "top",     // 活动栏位置
-  "workbench.layoutControl.enabled": false,    // 是否顯示佈局控制按鈕
-  "window.commandCenter": false,               // 顯示命令輸入窗格
-  "window.customTitleBarVisibility": "never",  // 隐藏标题栏,爲 never 的時候只有在 window.titleBarStyle=native 的時候有效
-  "window.titleBarStyle": "custom",            // 只有設置爲 native,在全屏時可以隱藏
-  "window.menuStyle": "native",                // 按鈕樣式?
-  "window.menuBarVisibility": "hidden",        // 隐藏标题栏,只對非 macOS 系統有效
+  "workbench.startupEditor": "none",             // 启动页面
+  "vsicons.presets.hideExplorerArrows": false,   // 隱藏左側文件管理頁面文件夾前面的箭頭符號
+  "workbench.iconTheme": "vscode-icons",         // 主题
+  "workbench.activityBar.location": "top",    // 隐藏标题栏,爲 never 的時候只有在 window.titleBarStyle=native 的時候有效
+  "window.menuStyle": "native",                  // 按鈕樣式?
+  "window.menuBarVisibility": "hidden",          // 隐藏标题栏,只對非 macOS 系統有效
+  "window.commandCenter": false,                 // 標題欄中間的搜索框
+  "workbench.layoutControl.enabled": false,      // 頁面佈局按鈕
+  "window.titleBarStyle": "native",              // 系統原生標題欄樣式
+  "window.customTitleBarVisibility": "windowed", // 標題欄可見程度
 
   // 文件管理
-  "explorer.confirmDelete": false,                    // 删除不需要确认
-  "explorer.confirmDragAndDrop": false,               // 文件拖拽不需要确认
-  "files.exclude": {                                  // 不显示在文件树
+  "explorer.confirmDelete": false,               // 删除不需要确认
+  "explorer.confirmDragAndDrop": false,          // 文件拖拽不需要确认
+  "files.exclude": {                             // 不显示在文件树
     "**/.git": true,
     "**/.svn": true,
     "**/.hg": true,
@@ -57,7 +66,7 @@
 
   // 扩展
   "extensions.ignoreRecommendations": true,       // 忽略插件推荐
-  "extensions.autoUpdate": false,                 // 插件自动更新
+  "extensions.autoUpdate": "off",                 // 插件自动更新
   "extensions.autoCheckUpdates": false,           // 插件自动检查更新
   "highlightLine.borderColor": "#F0F8FF",         // cliffordfajardo.highlight-line-vscode 颜色
   "highlightLine.borderStyle": "groove",          // cliffordfajardo.highlight-line-vscode 样式
@@ -66,21 +75,36 @@
   "cmake.configureOnOpen": false,                 // 自动 cmake configure
   "vim.useSystemClipboard": true,                 // vim 模式使用系统剪贴板
   "cmake.showOptionsMovedNotification": false,    // cmake 提示
-  "github.copilot.chat.localeOverride": "zh-TW",  // github copilot 语言
   "python.createEnvironment.trigger": "off",      // 禁止 Python 提示选择虚拟环境
   "prettier.bracketSameLine": true,               // 自動斷句, 防止 < 單獨一行
+  "prettier.htmlWhitespaceSensitivity": "ignore",
+  "prettier.singleAttributePerLine": false,
+  "prettier.printWidth": 160,
   "liveServer.settings.donotShowInfoMsg": true,   // 不顯示 live server 啓動信息
-  "fittencode.languagePreference.displayPreference": "zh-cn", // fitten code 顯示語言
-  "fittencode.languagePreference.commentPreference": "zh-cn", // fitten code 回答語言
-  "chat.viewSessions.orientation": "stacked",
   "chat.tips.enabled": false,
+  // todo-tree
+  "todo-tree.general.tags": [ "DEBUG", "BUG", "HACK", "FIXME", "TODO", "XXX", "REMOVE", "[ ]", "[x]" ],
+  "todo-tree.regex.regex": "(//|#|<!--|;|/\\*|^|^[ \\t]*(-|\\d+\\.))\\s*($TAGS)",
+  "todo-tree.regex.subTagRegex": "^:\\s*",
+  "todo-tree.regex.regexCaseSensitive": true,
+  "todo-tree.ripgrep.ripgrep": "/Users/iewzii/.cargo/bin/rg",
+  // todo highlight 
+  "todohighlight.keywords": [ "DEBUG", "BUG", "HACK", "FIXME", "TODO", "XXX", "REMOVE" ],
+  // copilot
+  "github.copilot.chat.localeOverride": "zh-TW",  // github copilot 语言
+  "github.copilot.nextEditSuggestions.enabled": true,
   "github.copilot.enable": {
-    "*": false,
+    "*": true,
     "plaintext": false,
     "markdown": false,
-    "scminput": false
+    "scminput": false,
+    "go": true
   },
-  "codingcopilot.enableNextEditSuggestions": false,
+  // catppuccin 主題
+  "json.schemaDownload.enable": true,
+  "json.schemaDownload.trustedDomains": {
+      "https://raw.githubusercontent.com/catppuccin/vscode/": true
+  },
 
   // 终端
   "terminal.integrated.cursorStyle": "block",                            // 光标样式为竖线
@@ -95,8 +119,23 @@
   // 语言
   "[python]": {
     "editor.defaultFormatter": "ms-python.autopep8",
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+    "editor.formatOnType": true,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.indentSize": 2,
+    "editor.autoIndent": "keep"
   },
+  "autopep8.args": [
+    "-a",
+    "-a",
+    "--indent-size=2",
+    "--max-line-length=120"
+  ],
+  "flake8.args": [
+    "--max-line-length=120",
+    "--indent-size=2"
+  ],
   "[rust]": {
     "editor.inlayHints.enabled": "offUnlessPressed",
     "editor.insertSpaces": true,
@@ -115,16 +154,7 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "git.openRepositoryInParentFolders": "never",                                     // 是否加载父级目录中的 .git
-  "autopep8.args": [
-    "-a",
-    "-a",
-    "--indent-size=2",
-    "--max-line-length=120"
-  ],
-  "flake8.args": [
-    "--max-line-length=120",
-    "--indent-size=2"
-  ],
+  // golang
   "go.lintTool": "revive",
   // C/C++
   "cmake.showConfigureWithDebuggerNotification": false,
@@ -136,4 +166,11 @@
     "workbench.action.tasks.runTask"
   ],
   "security.workspace.trust.untrustedFiles": "open",
+  "workbench.browser.showInTitleBar": false,
+  "chat.titleBar.openInAgentsWindow.enabled": false,
+  // javascript
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "explorer.confirmPasteNative": false,
 }

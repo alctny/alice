@@ -43,9 +43,13 @@
 		"prefix": "string",
 		"body": "string$0"
 	},
-	"if-err": {
+	// "if-err": {
+	// 	"prefix": "iferr",
+	// 	"body": "if err != nil {\n\t$0\n}"
+	// },
+	"if-err-nil": {
 		"prefix": "iferr",
-		"body": "if err != nil {\n\t$0\n}"
+		"body": "if err == nil {\n\t$0\n}"
 	},
 	"for-range-i-v": {
 		"prefix": "friv",
@@ -66,5 +70,9 @@
 	"testingb": {
 		"prefix": "ttb",
 		"body": "t *testing.B"
+	},
+	"errs":{
+		"prefix": "errs",
+		"body": "errs = errors.Join(errs, err)"
 	}
 }

@@ -20,6 +20,10 @@ scrollbar = never
 cursor-style = block
 cursor-style-blink = true
 
+# 禁止 Shell Integration 覆蓋光標樣式
+shell-integration = detect
+shell-integration-features = no-cursor
+
 # 選中既複製
 copy-on-select = true
 
@@ -36,9 +40,4 @@ font-family-bold = FiraCode Nerd Font Bold
 font-family-italic = FiraCode Nerd Font Italic
 font-size = 12
 font-feature = "calt"
-
-# 關閉視窗時不退出背景服務（確保能繼續用 F1 喚出）
-# macOS-icon-frame = true
-quick-terminal-position = center
-quick-terminal-size = 85%,85%
 

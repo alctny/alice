@@ -27,3 +27,10 @@ function win_class() {
     xprop | grep WM_CLAS
   done
 }
+
+function vim() {
+  if [[ $# -eq 0 ]]; then
+
+  fi
+  nvim $*
+}

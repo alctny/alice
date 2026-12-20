@@ -119,9 +119,9 @@ prepend_keymap = [
   { on = [ "y", "c" ], run = ["plugin copy-file-contents -- plain"], desc = "Copy contents of file(s)" },
   { on = [ "y", "C" ], run = ["plugin copy-file-contents -- multi"], desc = "Copy contents of file(s) with filename + code fence" },
   # plugin XYenon/clipboard
-  { on  = [ "y", "F" ], run = [ "yank", 'plugin clipboard -- --action=copy'],        desc = "Yank selected files (copy)" },
-  { on  = [ "y", "X" ], run = [ "yank --cut", 'plugin clipboard -- --action=copy' ], desc = "Yank selected files (cut)" },
-  { on  = "P",          run = [ 'plugin clipboard -- --action=paste' ],              desc = "Paste yanked system clipboard files" },
+  { on = ["y", "F"], run = ["yank", "plugin system-clipboard -- --action=copy"], desc = "Yank selected files (copy)" },
+  { on = ["y", "X"], run = ["yank --cut", "plugin system-clipboard -- --action=copy"], desc = "Yank selected files (cut)" },
+  { on = "P", run = ["plugin system-clipboard -- --action=paste"], desc = "Paste yanked system clipboard files" },
 ]
 
 [tasks]

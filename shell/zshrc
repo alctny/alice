@@ -34,3 +34,6 @@ if [[ -d $HOME/.completion ]]; then
   compinit
 fi
 
+
+# added by dbx installer
+export PATH="$HOME/.dbx/bin:$PATH"
